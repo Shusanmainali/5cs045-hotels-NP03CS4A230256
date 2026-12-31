@@ -32,7 +32,10 @@ $exam_hotels = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/6/w3.css">
+        <body class="w3-container">
     <title>Hotels</title>
+
 </head>
 <body>
     <main class="container">
@@ -51,26 +54,29 @@ $exam_hotels = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <button type="submit">Add Hotels</button>
         </form>
 
-
-        <table>
-            <thead>
-                <tr>
-                    <th>Hotel Name</th><th>Price</th><th>city</th>
-                </tr>
-            </thead>
-            <tbody>
-            <?php foreach ($exam_hotels as $exam_hotels): ?>
-                <tr>
-                    <td><?= htmlspecialchars($exam_hotels['hotel_name']) ?></td>
-                    <td><?= htmlspecialchars($exam_hotels['price']) ?></td>
-                    <td><?= htmlspecialchars($exam_hotels['city_id']) ?></td>
-                </tr>
-            <?php endforeach; ?>
-            <?php if (!$exam_hotels): ?>
-                <tr><td colspan="5">No hotels found. Add your first hotels.</td></tr>
-            <?php endif; ?>
-            </tbody>
-        </table>
+        <div class="w3-border" padding-top: 50px; padding-right: 30px; padding-bottom: 50px; padding-left: 80px;>
+            <div class="w3-container w3-margin w3-green">
+                <table >
+                    <thead>
+                        <tr>
+                            <th>Hotel Name</th><th>Price</th><th>city</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach ($exam_hotels as $exam_hotels): ?>
+                        <tr>
+                            <td><?= htmlspecialchars($exam_hotels['hotel_name']) ?></td>
+                            <td><?= htmlspecialchars($exam_hotels['price']) ?></td>
+                            <td><?= htmlspecialchars($exam_hotels['city_id']) ?></td>
+                        </tr>
+                    <?php endforeach; ?>
+                    <?php if (!$exam_hotels): ?>
+                        <tr><td colspan="5">No hotels found. Add your first hotels.</td></tr>
+                    <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </main>
 </body>
 </html>
